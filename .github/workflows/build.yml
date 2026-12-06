@@ -1,0 +1,16 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q mx32r-android.zip
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.9, build-root-directory: mx32r-android }
+      - run: gradle assembleDebug
+        working-directory: mx32r-android
+      - uses: actions/upload-artifact@v4
+        with: { name: MX32R-apk, path: mx32r-android/app/build/outputs/apk/debug/app-debug.apk }
